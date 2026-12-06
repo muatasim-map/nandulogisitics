@@ -160,16 +160,30 @@ def lm_quay():
 def lm_tower():
     """05 Air: airport control tower."""
     P = iso_proj(24, 45, 8.8)
+    bx, by = P(0, 0, 4.02)
     out = [
         # base plinth + shaft
         box(P, -0.85, -0.85, 0, 1.7, 1.7, 0.35, 's1', 's0', 's0'),
         box(P, -0.48, -0.48, 0.35, 0.96, 0.96, 2.1, 's2', 's1', 's0'),
+        # observation-deck collar under cab
+        '<g class="lm-detail">' + box(P, -0.78, -0.78, 2.27, 1.56, 1.56, 0.18, 's3', 's2', 's1') + '</g>',
         # key: flared control cab
         box(P, -0.95, -0.95, 2.45, 1.9, 1.9, 0.72, 'lm-key kt', 'lm-key kl', 'lm-key kr'),
-        # roof cap + radar mast + blinking beacon
+        # cab window mullions (detail)
+        '<g class="lm-detail">'
+        + line(P, (-0.32, 0.95, 2.48), (-0.32, 0.95, 3.14), 'lm-rib')
+        + line(P, (0.32, 0.95, 2.48), (0.32, 0.95, 3.14), 'lm-rib')
+        + line(P, (0.95, -0.32, 2.48), (0.95, -0.32, 3.14), 'lm-rib')
+        + line(P, (0.95, 0.32, 2.48), (0.95, 0.32, 3.14), 'lm-rib')
+        + '</g>',
+        # roof cap + radar mast + crossbar
         box(P, -1.05, -1.05, 3.17, 2.1, 2.1, 0.22, 's3', 's2', 's1'),
-        '<g class="lm-detail">' + line(P, (0, 0, 3.39), (0, 0, 3.95), 'lm-wire') + '</g>',
-        f'<circle class="lm-beacon" cx="{fmt(P(0, 0, 4.02)[0])}" cy="{fmt(P(0, 0, 4.02)[1])}" r="2.2"/>',
+        '<g class="lm-detail">'
+        + line(P, (0, 0, 3.39), (0, 0, 3.95), 'lm-wire')
+        + line(P, (-0.42, 0.2, 3.74), (0.42, -0.2, 3.74), 'lm-wire')
+        + '</g>',
+        f'<circle class="lm-halo" cx="{fmt(bx)}" cy="{fmt(by)}" r="3.6"/>',
+        f'<circle class="lm-beacon" cx="{fmt(bx)}" cy="{fmt(by)}" r="2.1"/>',
     ]
     return '<svg class="lm lm-5 lm-air" viewBox="0 0 48 54">' + ''.join(out) + '</svg>'
 
