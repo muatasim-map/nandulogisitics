@@ -1,0 +1,31 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8791"
+      ],
+      "port": 8791,
+      "autoPort": false
+    },
+    {
+      "name": "arkan",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "arkan-saudi",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "4330",
+        "--host"
+      ],
+      "port": 4330
+    }
+  ]
+}
